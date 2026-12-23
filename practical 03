@@ -1,1 +1,71 @@
+# Practical 03: Process Text Files Using `grep`, `cut`, `sort`, `uniq`, `wc`, Pipes and Redirection
 
+**Course:** N-SECIT401P | Linux/Unix Shell Scripting Lab  
+**Academic Session:** 2026–27  
+**Environment:** Ubuntu (WSL2)  
+
+---
+
+## Aim
+To process and analyze structured text files in Linux using text-processing utilities (`grep`, `cut`, `sort`, `uniq`, `wc`), pipes (`|`), and output redirection (`>`).
+
+---
+
+## Procedure
+1. Create the sample employee data file (`employees.txt`).
+2. Use `grep` to display records containing a selected department.
+3. Use `cut` to extract selected comma-separated fields.
+4. Use `sort` to arrange records alphabetically by a specific field.
+5. Use `uniq` (after `sort`) to identify unique department entries.
+6. Use `wc` to count lines, words, and characters/bytes.
+7. Combine commands using a pipe (`|`) and save the output using redirection (`>`).
+8. Verify and compare the saved output with individual command outputs.
+
+---
+
+## Sample Data (`employees.txt`)
+```text
+E101,Asha,IT,45000
+E102,Rohan,HR,38000
+E103,Meera,IT,52000
+E104,Arjun,Sales,41000
+E105,Neha,IT,48000
+E106,Kabir,HR,39000
+E107,Meera,IT,52000
+```
+
+---
+
+## Commands Executed and Their Functions
+
+| Sr. No. | Command | Function |
+| :--- | :--- | :--- |
+| 1 | `cd ~/NSECIT401P` | Navigates to the main lab directory. |
+| 2 | `mkdir -p Practical03` | Creates the `Practical03` directory if it does not already exist. |
+| 3 | `cd Practical03` | Changes the current working directory to `Practical03`. |
+| 4 | `cat > employees.txt <<'EOF'` | Creates `employees.txt` and writes multi-line input until `EOF` is reached. |
+| 5 | `grep ',IT,' employees.txt` | Filters and displays all lines containing the exact pattern `,IT,`. |
+| 6 | `cut -d',' -f2 employees.txt` | Uses `,` as a delimiter and extracts only the 2nd field (employee names). |
+| 7 | `cut -d',' -f2,3 employees.txt` | Extracts the 2nd and 3rd fields (employee names and departments). |
+| 8 | `sort -t',' -k2 employees.txt` | Sorts all records alphabetically based on the 2nd comma-separated field (name). |
+| 9 | `cut -d',' -f3 employees.txt \| sort \| uniq` | Extracts departments, sorts them alphabetically, and removes adjacent duplicates to list unique departments. |
+| 10 | `wc -l employees.txt` | Counts and displays the total number of lines in `employees.txt`. |
+| 11 | `wc -w employees.txt` | Counts and displays the total number of whitespace-separated words in `employees.txt`. |
+| 12 | `wc -c employees.txt` | Counts and displays the total number of bytes (characters) in `employees.txt`. |
+| 13 | `grep ',IT,' employees.txt \| cut -d',' -f2 > it_employees.txt` | Filters IT records, pipes them to `cut` to extract only names, and redirects the output into `it_employees.txt`. |
+| 14 | `cat it_employees.txt` | Displays the contents of the newly created `it_employees.txt` file. |
+| 15 | `cd ..` | Returns to the parent directory (`~/NSECIT401P`). |
+
+---
+
+## Observations
+
+* **Pattern Matching (`grep`):** Filtering with `',IT,'` matched **4 out of 7** records (`Asha`, `Meera`, `Neha`, and `Meera`), accurately isolating the IT department without partial matches.
+* **Field Extraction (`cut`):** Specifying the comma delimiter (`-d','`) cleanly separated the CSV data—`-f2` returned all 7 employee names, while `-f2,3` returned each name paired with its department.
+* **Sorting (`sort`):** Using `-t',' -k2` rearranged the records alphabetically by employee name from `Arjun` (`E104`) to `Rohan` (`E102`), keeping duplicate names (`Meera`) grouped together.
+* **Deduplication (`sort | uniq`):** Piping the extracted 3rd field through `sort` before `uniq` reduced the 7 department entries down to **3 unique departments**: `HR`, `IT`, and `Sales`.
+* **File Metrics (`wc`):**
+  * **Lines (`-l`):** `7`
+  * **Words (`-w`):** `7` *(because the records are comma-separated with no spaces, each line is counted as a single word)*
+  * **Bytes/Characters (`-c`):** `141`
+* **Pipes & Redirection (`|` and `>`):** Chaining `grep` and `cut` with a pipe and redirecting to `it_employees.txt` produced the exact 4 IT employee names (`Asha`, `Meera`, `Neha`, `Meera`) in a single step, matching the combined result of running the commands separately.
