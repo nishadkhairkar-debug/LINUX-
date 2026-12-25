@@ -109,8 +109,8 @@ cat it_report.txt
 ---
 
 ## Output Screenshots
-
-<img width="1915" height="527" alt="Screenshot 2026-12-25 150104" src="https://github.com/user-attachments/assets/1adb1cb3-7088-4a9e-a3d6-a55a02683b1d" />
+<img width="1477" height="953" alt="Screenshot 2026-12-25 232604" src="https://github.com/user-attachments/assets/43a2ec00-6ec0-43cc-af9e-e6ce67085aa0" />
+<img width="1226" height="191" alt="Screenshot 2026-12-25 232623" src="https://github.com/user-attachments/assets/019c0459-52e2-4d7d-8633-a6e04d59c55b" />
 
 
 ## Conclusion
